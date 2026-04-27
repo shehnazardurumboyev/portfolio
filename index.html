@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Futuristic Minimalism</title>
+    <meta name="description"
+        content="Personal portfolio showcasing Full Stack Development and UX Design with a futuristic minimalist aesthetic.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Syne:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --accent-color: #00f3ff;
+            --secondary-bg: #111111;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body.light-mode {
+            --bg-color: #f8f9fa;
+            --text-color: #121212;
+            --accent-color: #007bff;
+            --secondary-bg: #ffffff;
+            --glass-bg: rgba(0, 0, 0, 0.03);
+            --glass-border: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Components --- */
+
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .heading-xl {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .heading-lg {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .accent-text {
+            color: var(--accent-color);
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-color);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            color: var(--bg-color);
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        /* --- Navbar --- */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--glass-border);
+            color: var(--text-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: rotate(15deg);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            background: var(--glass-bg);
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            font-family: var(--font-heading);
+            cursor: pointer;
+            border-radius: 5px;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active {
+            opacity: 1;
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* --- Hero --- */
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            max-width: 600px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0) translateX(-50%);
+            }
+
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        /* --- About --- */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .skill-item {
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .skill-item i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Projects --- */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--secondary-bg);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(5, 5, 5, 0.9), transparent);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+
+        .project-card:hover .project-overlay {
+            background: linear-gradient(to top, rgba(0, 243, 255, 0.2), rgba(5, 5, 5, 0.8));
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-links {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-links a {
+            color: var(--text-color);
+            transition: var(--accent-color);
+        }
+
+        .project-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Experience --- */
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: var(--glass-border);
+        }
+
+        .timeline-item {
+            padding-left: 3rem;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+
+        .timeline-role {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-company {
+            opacity: 0.6;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Contact --- */
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .contact-info i {
+            color: var(--accent-color);
+            margin-right: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+
+        .social-links a img {
+            width: 70%;
+            height: 70%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .social-links a.social-github:hover {
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .social-links a.social-instagram:hover {
+            border-color: #e1306c;
+            color: #e1306c;
+            box-shadow: 0 0 20px rgba(225, 48, 108, 0.2);
+        }
+
+        .social-links a.social-telegram:hover {
+            border-color: #0088cc;
+            color: #0088cc;
+            box-shadow: 0 0 20px rgba(0, 136, 204, 0.2);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            color: var(--text-color);
+            font-family: var(--font-body);
+            border-radius: 10px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-color);
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        /* --- Reveal Animations --- */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.4s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.6s;
+        }
+
+        /* --- Responsive --- */
+
+        @media (max-width: 968px) {
+
+            .about-grid,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .heading-xl {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">SHEHNAZAR<span class="accent-text">.</span></a>
+        <div class="nav-links">
+            <a href="#about" data-i18n="nav_about">About</a>
+            <a href="#projects" data-i18n="nav_projects">Projects</a>
+            <a href="#experience" data-i18n="nav_experience">Experience</a>
+            <a href="#contact" data-i18n="nav_contact">Contact</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="uz">UZ</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+            </div>
+            <a href="#contact" class="btn" style="padding: 0.5rem 1rem; font-size: 0.7rem;" data-i18n="nav_hire">Hire Me</a>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                <i data-lucide="moon" id="theme-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero section-padding">
+            <div class="container hero-content">
+                <h1 class="heading-xl reveal" data-i18n="hero_heading">
+                    Creating <span class="accent-text">Digital</span><br>Futurism
+                </h1>
+                <p class="hero-subtitle reveal reveal-delay-1" data-i18n="hero_subtitle">
+                    I'm shehnazar Durumboyevv, a <span class="accent-text">Full Stack Developer</span> & <span
+                        class="accent-text">UX Designer</span> crafting high-performance, visually striking digital
+                    experiences.
+                </p>
+                <div class="reveal reveal-delay-2">
+                    <a href="#projects" class="btn" data-i18n="hero_work">View Work <i data-lucide="arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <i data-lucide="chevron-down" color="#00f3ff"></i>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="reveal">
+                        <h2 class="heading-lg" data-i18n="about_heading">About <span class="accent-text">Me</span></h2>
+                        <p style="font-size: 1.1rem; opacity: 0.8; margin-bottom: 2rem;" data-i18n="about_text">
+                            With over 5 years of experience in the digital space, I specialize in building scalable web
+                            applications and intuitive interfaces. My approach blends technical precision with creative
+                            flair to solve complex problems.
+                        </p>
+                        <div class="glass-panel" style="padding: 2rem;">
+                            <p style="font-style: italic; opacity: 0.6;" data-i18n="about_quote">
+                                "Design is not just what it looks like and feels like. Design is how it works."
+                            </p>
+                        </div>
+                    </div>
+                    <div class="reveal reveal-delay-1">
+                        <h3 style="font-family: var(--font-heading); text-transform: uppercase; margin-bottom: 1rem;">
+                            Core Stack</h3>
+                        <div class="skills-grid">
+                            <div class="skill-item glass-panel">
+                                <i data-lucide="database"></i>
+                                <div class="skill-name">PostgreSQL / MongoDB</div>
+                            </div>
+                            <div class="skill-item glass-panel">
+                                <i data-lucide="code-2"></i>
+                                <div class="skill-name">OOP / Backend</div>
+                            </div>
+                            <div class="skill-item glass-panel">
+                                <i data-lucide="layout"></i>
+                                <div class="skill-name">Frontend / UI</div>
+                            </div>
+                            <div class="skill-item glass-panel">
+                                <i data-lucide="terminal"></i>
+                                <div class="skill-name">Node.js / Python</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section-padding" style="background: rgba(255,255,255,0.02);">
+            <div class="container">
+                <h2 class="heading-lg reveal" data-i18n="projects_heading">Selected <span class="accent-text">Projects</span></h2>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card reveal">
+                        <img src="taxi.png"
+                            alt="Delevery Taxi" class="project-img">
+                        <div class="project-overlay">
+                            <div class="project-tags">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">MongoDB</span>
+                            </div>
+                            <h3 class="heading-sm"
+                                style="font-family: var(--font-heading); font-size: 1.8rem; text-transform: uppercase;" data-i18n="proj1_title">
+                                Delevery Taxi</h3>
+                            <p style="font-size: 0.9rem; opacity: 0.8;" data-i18n="proj1_desc">A professional delivery and taxi management system with real-time tracking and automated dispatching.</p>
+                            <div class="project-links">
+                                <a href="https://github.com/shehnazardurumboyev/Delevery-taxi" target="_blank" title="View Code"><i data-lucide="github"></i></a>
+                                <a href="https://github.com/shehnazardurumboyev/Delevery-taxi" target="_blank" title="Live Demo"><i data-lucide="external-link"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Hidden Projects -->
+                    <div class="project-card reveal" style="display: none;"></div>
+                    <div class="project-card reveal" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" class="section-padding">
+            <div class="container">
+                <h2 class="heading-lg reveal" data-i18n="experience_heading">Professional <span class="accent-text">Path</span></h2>
+                <div class="timeline">
+                    <div class="timeline-item reveal">
+                        <div class="timeline-date" data-i18n="exp1_date">2022 - Present</div>
+                        <div class="timeline-role" data-i18n="exp1_role">Senior Full Stack Engineer</div>
+                        <div class="timeline-company">TechNova Solutions</div>
+                        <p style="opacity: 0.8;" data-i18n="exp1_desc">Leading the frontend architecture for cloud-native applications and
+                            mentoring junior developers.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-date" data-i18n="exp2_date">2020 - 2022</div>
+                        <div class="timeline-role" data-i18n="exp2_role">UX/UI Designer</div>
+                        <div class="timeline-company">Visionary Studio</div>
+                        <p style="opacity: 0.8;" data-i18n="exp2_desc">Designed interactive prototypes and design systems for fintech and
+                            e-commerce clients.</p>
+                    </div>
+                    <div class="timeline-item reveal">
+                        <div class="timeline-date" data-i18n="exp3_date">2018 - 2020</div>
+                        <div class="timeline-role" data-i18n="exp3_role">Junior Developer</div>
+                        <div class="timeline-company">StartUp Inc.</div>
+                        <p style="opacity: 0.8;" data-i18n="exp3_desc">Developed responsive landing pages and integrated RESTful APIs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section-padding">
+            <div class="container">
+                <h2 class="heading-lg reveal" data-i18n="contact_heading">Get in <span class="accent-text">Touch</span></h2>
+                <div class="contact-content">
+                    <div class="reveal">
+                        <p style="font-size: 1.2rem; opacity: 0.8; margin-bottom: 2rem;" data-i18n="contact_text">
+                            Have a project in mind? Let's build something extraordinary together.
+                        </p>
+                        <div class="contact-info">
+                            <p style="margin-bottom: 1rem;"><i data-lucide="mail"></i> shehnazardurumboyevv@gmail.com</p>
+                            <p style="margin-bottom: 1rem;"><i data-lucide="map-pin"></i> Remote / Global</p>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/shehnazardurumboyev" target="_blank" class="social-github" title="GitHub"><img src="github.png" alt="GitHub"></a>
+                            <a href="https://www.instagram.com/sh.durumboyevv?igsh=MWxxaGtrdmp6N3k3cQ==&utm_source=ig_contact_invite" target="_blank" class="social-instagram" title="Instagram"><img src="instagram.png" alt="Instagram"></a>
+                            <a href="https://t.me/sh_durumboyevv" target="_blank" class="social-telegram" title="Telegram"><i data-lucide="send"></i></a>
+                        </div>
+                    </div>
+                    <form class="contact-form reveal reveal-delay-1">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea rows="5" placeholder="Tell me about your project" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="contact_send">Send Message <i data-lucide="send"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 3rem 5%; border-top: 1px solid var(--glass-border); text-align: center;">
+        <p style="opacity: 0.5; font-size: 0.8rem;" data-i18n="footer_text">&copy; 2024 ANTIGRAVITY. All rights reserved. Designed for the Future.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.setAttribute('data-lucide', 'sun');
+            lucide.createIcons();
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            const isLight = body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            
+            // Update icon
+            themeIcon.setAttribute('data-lucide', isLight ? 'sun' : 'moon');
+            lucide.createIcons();
+        });
+
+        // Translation Data
+        const translations = {
+            en: {
+                nav_about: "About",
+                nav_projects: "Projects",
+                nav_experience: "Experience",
+                nav_contact: "Contact",
+                nav_hire: "Hire Me",
+                hero_heading: 'Creating <span class="accent-text">Scalable</span><br>Architectures',
+                hero_subtitle: 'I\'m shehnazar Durumboyevv, a <span class="accent-text">Backend Developer</span> specializing in robust server-side solutions and database management.',
+                hero_work: 'View Work <i data-lucide="arrow-right"></i>',
+                about_heading: 'About <span class="accent-text">Me</span>',
+                about_text: 'With over 1 year of professional experience, I focus on building robust backend systems. I have deep knowledge of PostgreSQL, MongoDB, and OOP principles, while also maintaining strong frontend skills for complete web solutions.',
+                about_quote: '"The best way to predict the future is to invent it through code."',
+                projects_heading: 'Selected <span class="accent-text">Projects</span>',
+                experience_heading: 'Professional <span class="accent-text">Path</span>',
+                contact_heading: 'Get in <span class="accent-text">Touch</span>',
+                contact_text: 'Have a project in mind? Let\'s build something extraordinary together.',
+                contact_send: 'Send Message <i data-lucide="send"></i>',
+                footer_text: '&copy; 2024 ANTIGRAVITY. All rights reserved. Designed for the Future.',
+                proj1_title: 'Delevery Taxi',
+                proj1_desc: 'A professional delivery and taxi management system with real-time tracking and automated dispatching.',
+                proj2_title: '',
+                proj2_desc: '',
+                proj3_title: '',
+                proj3_desc: '',
+                exp1_date: '2023 - Present',
+                exp1_role: 'Backend Developer',
+                exp1_desc: 'Building scalable APIs and optimizing database performance for high-traffic applications.',
+                exp2_date: '2022 - 2023',
+                exp2_role: 'Junior Full Stack Developer',
+                exp2_desc: 'Developed end-to-end features using modern web technologies and OOP principles.',
+                exp3_date: '2021 - 2022',
+                exp3_role: 'Self-Taught / Freelancer',
+                exp3_desc: 'Mastered PostgreSQL, MongoDB and completed various personal projects.'
+            },
+            uz: {
+                nav_about: "Men haqimda",
+                nav_projects: "Loyihalar",
+                nav_experience: "Tajriba",
+                nav_contact: "Aloqa",
+                nav_hire: "Bog'lanish",
+                hero_heading: '<span class="accent-text">Masshtablanuvchi</span> Arxitektura',
+                hero_subtitle: 'Men shehnazar Durumboyevv, <span class="accent-text">Backend dasturchi</span>man. Murakkab server yechimlari va ma\'lumotlar bazasini boshqarishga ixtisoslashganman.',
+                hero_work: 'Ishlarni ko\'rish <i data-lucide="arrow-right"></i>',
+                about_heading: 'Men <span class="accent-text">haqimda</span>',
+                about_text: '1 yildan ortiq professional tajribaga egaman. Men asosan mustahkam backend tizimlarini qurishga e\'tibor qarataman. PostgreSQL, MongoDB va OOP tamoyillarini chuqur bilaman, shu bilan birga to\'liq veb-yechimlar uchun kuchli frontend ko\'nikmalariga ham egaman.',
+                about_quote: '"Kelajakni bashorat qilishning eng yaxshi yo\'li uni kod orqali yaratishdir."',
+                projects_heading: 'Tanlangan <span class="accent-text">Loyihalar</span>',
+                experience_heading: 'Professional <span class="accent-text">Yo\'l</span>',
+                contact_heading: 'Aloqaga <span class="accent-text">chiqing</span>',
+                contact_text: 'Loyihangiz bormi? Keling, birgalikda ajoyib narsalar quramiz.',
+                contact_send: 'Xabar yuborish <i data-lucide="send"></i>',
+                footer_text: '&copy; 2024 ANTIGRAVITY. Barcha huquqlar himoyalangan. Kelajak uchun mo\'ljallangan.',
+                proj1_title: 'Delevery Taxi',
+                proj1_desc: 'Real vaqtda kuzatish va avtomatlashtirilgan boshqaruvga ega professional yetkazib berish va taksi tizimi.',
+                proj2_title: '',
+                proj2_desc: '',
+                proj3_title: '',
+                proj3_desc: '',
+                exp1_date: '2023 - Hozirgacha',
+                exp1_role: 'Backend dasturchi',
+                exp1_desc: 'Yuqori trafikli ilovalar uchun kengaytiriladigan API-larni yaratish va ma\'lumotlar bazasi unumdorligini optimallashtirish.',
+                exp2_date: '2022 - 2023',
+                exp2_role: 'Junior Full Stack dasturchi',
+                exp2_desc: 'Zamonaviy veb-texnologiyalar va OOP tamoyillaridan foydalangan holda to\'liq loyihalarni ishlab chiqish.',
+                exp3_date: '2021 - 2022',
+                exp3_role: 'Mustaqil o\'rganuvchi / Freelancer',
+                exp3_desc: 'PostgreSQL va MongoDB-ni o\'zlashtirish hamda turli shaxsiy loyihalarni yakunlash.'
+            },
+            ru: {
+                nav_about: "Обо мне",
+                nav_projects: "Проекты",
+                nav_experience: "Опыт",
+                nav_contact: "Контакты",
+                nav_hire: "Связаться",
+                hero_heading: 'Создание <span class="accent-text">Масштабируемой</span> Архитектуры',
+                hero_subtitle: 'Я shehnazar Durumboyevv, <span class="accent-text">Backend разработчик</span>, специализируюсь на создании надежных серверных решений и управлении базами данных.',
+                hero_work: 'Посмотреть работы <i data-lucide="arrow-right"></i>',
+                about_heading: 'Обо <span class="accent-text">мне</span>',
+                about_text: 'Обладая более чем 1-летним опытом, я фокусируюсь на создании надежных серверных систем. Я глубоко владею PostgreSQL, MongoDB и принципами ООП, а также обладаю сильными навыками фронтенда для создания полноценных веб-решений.',
+                about_quote: '"Лучший способ предсказать будущее — это создать его с помощью кода."',
+                projects_heading: 'Избранные <span class="accent-text">Проекты</span>',
+                experience_heading: 'Профессиональный <span class="accent-text">Путь</span>',
+                contact_heading: 'Связаться со <span class="accent-text">мной</span>',
+                contact_text: 'Есть проект на примете? Давайте создадим что-то необычное вместе.',
+                contact_send: 'Отправить сообщение <i data-lucide="send"></i>',
+                footer_text: '&copy; 2024 ANTIGRAVITY. Все права защищены. Создано для будущего.',
+                proj1_title: 'Delevery Taxi',
+                proj1_desc: 'Профессиональная система доставки и такси с отслеживанием в реальном времени и автоматизацией.',
+                proj2_title: '',
+                proj2_desc: '',
+                proj3_title: '',
+                proj3_desc: '',
+                exp1_date: '2023 - Настоящее время',
+                exp1_role: 'Backend разработчик',
+                exp1_desc: 'Создание масштабируемых API и оптимизация производительности баз данных.',
+                exp2_date: '2022 - 2023',
+                exp2_role: 'Junior Full Stack разработчик',
+                exp2_desc: 'Разработка функционала с использованием современных технологий и принципов ООП.',
+                exp3_date: '2021 - 2022',
+                exp3_role: 'Самообучение / Фрилансер',
+                exp3_desc: 'Изучение PostgreSQL, MongoDB и завершение различных личных проектов.'
+            }
+        };
+
+        // Language Switching Logic
+        const langBtns = document.querySelectorAll('.lang-btn');
+        
+        function setLanguage(lang) {
+            localStorage.setItem('language', lang);
+            
+            // Update active button
+            langBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            // Update content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Re-initialize icons as they might have been replaced by innerHTML
+            lucide.createIcons();
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setLanguage(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // Initialize language
+        const savedLang = localStorage.getItem('language') || 'en';
+        setLanguage(savedLang);
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on Scroll (Intersection Observer)
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // observer.unobserve(entry.target); // Optional: keep observing for repeat animations
+                }
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => {
+            revealObserver.observe(reveal);
+        });
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form Submission (Visual Only)
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Sending...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = 'Message Sent!';
+                btn.style.background = 'var(--accent-color)';
+                btn.style.color = 'var(--bg-color)';
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.background = 'transparent';
+                    btn.style.color = 'var(--text-color)';
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>
